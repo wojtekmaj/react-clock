@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { assert, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-react';
 
 import Clock from './Clock.js';
@@ -199,7 +199,9 @@ describe('Clock', () => {
     return normalized;
   }
 
-  function getAngle(hand: HTMLElement) {
+  function getAngle(hand: Element | null) {
+    assert(hand);
+
     return getDeg(window.getComputedStyle(hand).transform) % 360;
   }
 
@@ -220,7 +222,7 @@ describe('Clock', () => {
 
       const { container } = await render(<Clock value={date} />);
 
-      const hand = container.querySelector('.react-clock__hour-hand') as HTMLDivElement;
+      const hand = container.querySelector('.react-clock__hour-hand');
 
       expect(getAngle(hand)).toBeCloseTo(
         hour * hourAngle + minute * hourMinuteAngle + second * hourSecondAngle,
@@ -236,7 +238,7 @@ describe('Clock', () => {
 
       const { container } = await render(<Clock useMillisecondPrecision value={date} />);
 
-      const hand = container.querySelector('.react-clock__hour-hand') as HTMLDivElement;
+      const hand = container.querySelector('.react-clock__hour-hand');
 
       expect(getAngle(hand)).toBeCloseTo(
         hour * hourAngle +
@@ -272,7 +274,7 @@ describe('Clock', () => {
 
       const { container } = await render(<Clock value={date} />);
 
-      const hand = container.querySelector('.react-clock__minute-hand') as HTMLDivElement;
+      const hand = container.querySelector('.react-clock__minute-hand');
 
       expect(getAngle(hand)).toBeCloseTo(minute * minuteAngle + second * minuteSecondAngle);
     });
@@ -286,7 +288,7 @@ describe('Clock', () => {
 
       const { container } = await render(<Clock useMillisecondPrecision value={date} />);
 
-      const hand = container.querySelector('.react-clock__minute-hand') as HTMLDivElement;
+      const hand = container.querySelector('.react-clock__minute-hand');
 
       expect(getAngle(hand)).toBeCloseTo(
         minute * minuteAngle + second * minuteSecondAngle + millisecond * minuteMillisecondAngle,
@@ -319,7 +321,7 @@ describe('Clock', () => {
 
       const { container } = await render(<Clock value={date} />);
 
-      const hand = container.querySelector('.react-clock__second-hand') as HTMLDivElement;
+      const hand = container.querySelector('.react-clock__second-hand');
 
       expect(getAngle(hand)).toBeCloseTo(second * secondAngle);
     });
@@ -333,7 +335,7 @@ describe('Clock', () => {
 
       const { container } = await render(<Clock useMillisecondPrecision value={date} />);
 
-      const hand = container.querySelector('.react-clock__second-hand') as HTMLDivElement;
+      const hand = container.querySelector('.react-clock__second-hand');
 
       expect(getAngle(hand)).toBeCloseTo(
         second * secondAngle + millisecond * secondMillisecondAngle,
