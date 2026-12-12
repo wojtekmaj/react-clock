@@ -52,21 +52,25 @@ describe('Clock', () => {
       expect(time).toHaveAttribute('style', `width: ${size}px; height: ${size}px;`);
     });
 
-    it('has proper datetime attribute when given Date value', async () => {
-      const date = new Date();
-
+    it('uses a 24-hour datetime attribute when given a Date', async () => {
+      const date = new Date(2026, 0, 1, 14, 5, 9);
       const { container } = await render(<Clock value={date} />);
 
-      const time = container.querySelector('time');
+      expect(container.querySelector('time')).toHaveAttribute('datetime', '14:05:09');
+    });
 
-      expect(time).toHaveAttribute(
-        'datetime',
-        date.toLocaleTimeString('en', {
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-        }),
-      );
+    it('keeps minutes in datetime when the minute hand is hidden', async () => {
+      const date = new Date(2026, 0, 1, 14, 5, 9);
+      const { container } = await render(<Clock value={date} renderMinuteHand={false} />);
+
+      expect(container.querySelector('time')).toHaveAttribute('datetime', '14:05:09');
+    });
+
+    it('formats midnight with 00 hours and omits seconds when the second hand is hidden', async () => {
+      const date = new Date(2026, 0, 1, 0, 5, 9);
+      const { container } = await render(<Clock value={date} renderSecondHand={false} />);
+
+      expect(container.querySelector('time')).toHaveAttribute('datetime', '00:05');
     });
 
     it('has proper datetime attribute when given string value', async () => {

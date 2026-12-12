@@ -372,10 +372,10 @@ export default function Clock({
       data-testid={dataTestId}
       dateTime={
         value instanceof Date
-          ? // Returns a string in the format "HH:MM" or "HH:MM:SS"
-            value.toLocaleTimeString('en', {
+          ? value.toLocaleTimeString('en', {
+              hourCycle: 'h23',
               hour: '2-digit',
-              minute: renderMinuteHand ? '2-digit' : undefined,
+              minute: '2-digit',
               second: renderSecondHand ? '2-digit' : undefined,
             })
           : value || undefined
