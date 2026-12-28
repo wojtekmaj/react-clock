@@ -1,4 +1,11 @@
-import { getHours, getMilliseconds, getMinutes, getSeconds } from '@wojtekmaj/date-utils';
+import {
+  getHours,
+  getHoursMinutes,
+  getHoursMinutesSeconds,
+  getMilliseconds,
+  getMinutes,
+  getSeconds,
+} from '@wojtekmaj/date-utils';
 import clsx from 'clsx';
 
 import Hand from './Hand.js';
@@ -372,12 +379,9 @@ export default function Clock({
       data-testid={dataTestId}
       dateTime={
         value instanceof Date
-          ? value.toLocaleTimeString('en', {
-              hourCycle: 'h23',
-              hour: '2-digit',
-              minute: '2-digit',
-              second: renderSecondHand ? '2-digit' : undefined,
-            })
+          ? renderSecondHand
+            ? getHoursMinutesSeconds(value)
+            : getHoursMinutes(value)
           : value || undefined
       }
       style={{
